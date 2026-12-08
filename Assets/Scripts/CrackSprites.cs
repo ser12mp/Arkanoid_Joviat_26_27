@@ -27,7 +27,7 @@ public static class CrackSprites
         Color32[] pixels = new Color32[Width * Height];
         // Llavor fixa: les esquerdes del nivell N inclouen les del nivell N-1.
         System.Random random = new System.Random(1234);
-        int cracks = damageLevel * 3;
+        int cracks = damageLevel * 4;
         for (int i = 0; i < cracks; i++) DrawCrack(pixels, random);
 
         texture.SetPixels32(pixels);
@@ -44,15 +44,18 @@ public static class CrackSprites
         float x = random.Next(8, Width - 8);
         float y = random.Next(4, Height - 4);
         double angle = random.NextDouble() * Mathf.PI * 2;
-        int length = random.Next(12, 28);
+        int length = random.Next(18, 36);
 
         for (int step = 0; step < length; step++)
         {
             angle += (random.NextDouble() - 0.5) * 1.2;
             x += Mathf.Cos((float)angle);
             y += Mathf.Sin((float)angle) * 0.6f;
+            // Traç de 2x2 píxels perquè es vegi bé un cop escalat.
             SetPixel(pixels, (int)x, (int)y);
             SetPixel(pixels, (int)x + 1, (int)y);
+            SetPixel(pixels, (int)x, (int)y + 1);
+            SetPixel(pixels, (int)x + 1, (int)y + 1);
         }
     }
 

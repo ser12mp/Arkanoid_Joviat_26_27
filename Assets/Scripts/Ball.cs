@@ -19,8 +19,8 @@ public class Ball : MonoBehaviour
     [SerializeField] private float maxSpeed = 10f;
 
     [Header("Sortida (graus respecte de la vertical)")]
-    [SerializeField] private float launchAngleMin = 12f;
-    [SerializeField] private float launchAngleMax = 28f;
+    [SerializeField] private float launchAngleMin = 8f;
+    [SerializeField] private float launchAngleMax = 18f;
 
     [Header("Rebot amb la pala")]
     [Tooltip("Graus que s'afegeixen per cada unitat/segon de velocitat de la pala.")]

@@ -71,6 +71,9 @@ public class Brick : MonoBehaviour
         GameManager.Instance?.OnBrickDamaged(this);
     }
 
+    /// <summary>Destrueix el brick directament (dreceres de prova).</summary>
+    public void ForceBreak() => Break();
+
     private void Break()
     {
         // Evita comptar dues vegades el mateix brick (p. ex. dues pilotes en el mateix frame).

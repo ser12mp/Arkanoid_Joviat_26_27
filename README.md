@@ -19,6 +19,15 @@ Pràctica: completar el joc Arkanoid treballat a classe (fork de
 | `Espai` | Llançar la pilota (a l'inici i després de perdre una vida) |
 | `Espai` / `Enter` | Continuar al panell de nivell superat · tornar al menú des del Game Over · començar partida al menú |
 
+### Dreceres de prova (només a l'editor o en una *development build*)
+
+Útils per gravar el vídeo de demostració (`DebugCheats.cs`):
+
+| Tecla | Acció |
+|---|---|
+| `1` / `2` / `3` / `4` | Deixa caure damunt la pala: multibola / vida extra / pala ampliada / pilota perforant |
+| `N` | Destrueix tots els bricks (completa el nivell) |
+
 ## Menú principal i rècord
 
 - El menú mostra el **rècord** i els botons **Jugar** i **Sortir**.
@@ -46,7 +55,7 @@ Cada brick només pot puntuar la seva destrucció una vegada (`Brick.broken`), e
 ## Pilota
 
 - En començar el nivell i després de perdre una vida, la pilota es col·loca al centre i surt **cap avall**
-  amb una inclinació aleatòria d'entre 12° i 28° respecte de la vertical (cap a l'esquerra o la dreta).
+  amb una inclinació aleatòria d'entre 8° i 18° respecte de la vertical (cap a l'esquerra o la dreta).
 - La velocitat és **constant** (7 u/s al nivell 1, +0,4 u/s per nivell, màxim 10 u/s): es reaplica a cada pas de física, així no hi ha canvis de velocitat descontrolats.
 - **Rebot amb la pala:** es parteix del rebot físic i s'hi suma
   - 1,5° per cada unitat/segon de velocitat de la pala en el moment de l'impacte (la pala va a 10 u/s → fins a ±15°),
@@ -113,4 +122,5 @@ nivell superat, game over i clic de botó. Per fer servir un so propi, posa un c
 | `AudioManager` | Efectes sonors |
 | `MainMenu` | Menú principal |
 | `DeathZone` | Detecta les pilotes que cauen |
+| `DebugCheats` | Dreceres de prova (només editor / development build) |
 | `Editor/MainMenuSceneBuilder` | Crea l'escena del menú i configura les escenes del build |

@@ -54,6 +54,10 @@ public class GameManager : MonoBehaviour
         powerUps = GetComponent<PowerUpController>();
         if (powerUps == null) powerUps = gameObject.AddComponent<PowerUpController>();
         powerUps.Init(player, brickManager);
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        gameObject.AddComponent<DebugCheats>();
+#endif
     }
 
     private void OnDestroy()
@@ -148,7 +152,7 @@ public class GameManager : MonoBehaviour
 
     public void OnBrickDestroyed(Brick brick)
     {
-        if (state != State.Playing) return;
+        if (state == State.LevelComplete || state == State.GameOver) return;
 
         AddScore(ScoreRules.BrickDestroyed(brick.Resistance, GameSession.Level));
         remainingBricks--;
@@ -165,7 +169,8 @@ public class GameManager : MonoBehaviour
 
     public void OnPowerUpCollected(PowerUpType type)
     {
-        if (state != State.Playing) return;
+        // També es poden recollir mentre la pilota espera per sortir, però no amb el panell obert.
+        if (state != State.Playing && state != State.WaitingLaunch) return;
 
         AddScore(ScoreRules.PowerUpPoints);
         AudioManager.Play(type == PowerUpType.ExtraLife ? Sfx.ExtraLife : Sfx.PowerUp);
